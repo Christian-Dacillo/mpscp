@@ -1,0 +1,198 @@
+<div class="page-wrapper">
+
+  <!-- Action Buttons -->
+  <div class="action-buttons no-print">
+    <button class="btn btn-edit" (click)="edit()" [disabled]="isEditing">Edit</button>
+    <button class="btn btn-save" (click)="save()" [disabled]="!isEditing">Save</button>
+    <button class="btn btn-print" (click)="print()">Print</button>
+    <button class="btn btn-pdf" (click)="exportPDF()">Export PDF</button>
+    <button class="btn btn-reset" (click)="reset()">Reset</button>
+  </div>
+
+  <!-- A4 Paper -->
+  <div class="permit-paper" [formGroup]="form">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-logo left-logo">
+        <img src="assets/ntc-seal.png.png" alt="NTC Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="logo-placeholder" style="display:none">
+          <span>NTC</span>
+        </div>
+      </div>
+
+      <div class="header-text">
+        <p class="republic">REPUBLIC OF THE PHILIPPINES</p>
+        <p class="agency">NATIONAL TELECOMMUNICATIONS COMMISSION</p>
+        <p class="office">REGIONAL OFFICE NO. V</p>
+        <p class="address">Government Center Site, Brgy. Rawis, Legazpi City</p>
+        <p class="contact">Contact No.: 0917-8507-751 (Globe) &amp; 0919-0771-302 (Smart)</p>
+        <p class="email-web">Email: <em>ntcr5&#64;ntc.gov.ph</em> / <em>ntcv_legazpi&#64;yahoo.com</em> &nbsp; Website: <em>http://ntc5.ntc.gov.ph</em></p>
+      </div>
+
+      <div class="header-logo right-logo">
+        <img src="assets/bagong-seal.png" alt="Bagong Pilipinas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="logo-placeholder bp" style="display:none">
+          <span>BAGONG<br>PILIPINAS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <!-- MAIN TITLE -->
+    <div class="main-title">
+      <h1>MOBILE PHONE SERVICE CENTER PERMIT</h1>
+    </div>
+
+    <!-- PERMIT INFO ROW -->
+    <div class="permit-info-row">
+      <div class="permit-info-left">
+        <span class="label">Permit No:</span>
+        <span class="value-underline" *ngIf="!isEditing">{{ f['permitNo'].value }}</span>
+        <input *ngIf="isEditing" formControlName="permitNo" class="inline-input" />
+      </div>
+      <div class="permit-info-right">
+        <span class="label">Date Issued:</span>
+        <span class="value-underline bold" *ngIf="!isEditing">{{ f['dateIssued'].value }}</span>
+        <input *ngIf="isEditing" formControlName="dateIssued" class="inline-input" />
+      </div>
+    </div>
+
+    <div class="section-gap"></div>
+
+    <!-- BUSINESS DETAILS -->
+    <div class="business-details">
+
+      <div class="field-row">
+        <span class="field-label">Name of Service Center:</span>
+        <span class="field-value underline" *ngIf="!isEditing">{{ f['serviceCenterName'].value }}</span>
+        <input *ngIf="isEditing" formControlName="serviceCenterName" class="field-input" />
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Business Address:</span>
+        <span class="field-value underline" *ngIf="!isEditing">{{ f['businessAddress'].value }}</span>
+        <input *ngIf="isEditing" formControlName="businessAddress" class="field-input" />
+      </div>
+
+      <div class="field-row two-col">
+        <div class="col-left">
+          <span class="field-label">Telephone:</span>
+          <span class="field-value underline" *ngIf="!isEditing">{{ f['telephone'].value }}</span>
+          <input *ngIf="isEditing" formControlName="telephone" class="field-input short" />
+        </div>
+        <div class="col-right">
+          <span class="field-label">Fax No:</span>
+          <span class="field-value underline" *ngIf="!isEditing">{{ f['faxNo'].value }}</span>
+          <input *ngIf="isEditing" formControlName="faxNo" class="field-input short" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">SEC/DTI Registration No.</span>
+        <span class="field-value underline" *ngIf="!isEditing">{{ f['secDtiRegNo'].value }}</span>
+        <input *ngIf="isEditing" formControlName="secDtiRegNo" class="field-input short" />
+      </div>
+
+    </div>
+
+    <div class="section-gap"></div>
+
+    <!-- CERTIFICATION PARAGRAPH -->
+    <div class="certification">
+      <p>
+        This is to certify that the above-named service center has complied with the minimum
+        requirement of the Commission and is hereby granted a Mobile Phone Service Center
+        Permit to engage in the repair, servicing, or maintenance of mobile phone units, parts and
+        accessories thereof.
+      </p>
+      <p>
+        The grantee of this Permit shall be subject to the provisions of NTC Memo Circular No. 07-
+        08-2004, and other rules and regulations, which may be promulgated thereafter by this
+        Commission.
+      </p>
+    </div>
+
+    <div class="section-gap"></div>
+
+    <!-- VALIDITY -->
+    <div class="validity-row">
+      <span class="label">This permit is valid from:</span>
+      <span class="validity-value bold" *ngIf="!isEditing">{{ f['validFrom'].value }}</span>
+      <input *ngIf="isEditing" formControlName="validFrom" class="inline-input validity-input" />
+      <span class="to-label">to</span>
+      <span class="validity-value bold" *ngIf="!isEditing">{{ f['validTo'].value }}</span>
+      <input *ngIf="isEditing" formControlName="validTo" class="inline-input validity-input" />
+    </div>
+
+    <div class="section-gap-lg"></div>
+
+    <!-- BOTTOM SECTION: OR + SIGNATURE -->
+    <div class="bottom-section">
+
+      <!-- OR Info (left) -->
+      <div class="or-section">
+        <div class="or-header">O R</div>
+        <div class="or-fields">
+          <div class="or-row">
+            <span class="or-label">No:</span>
+            <span class="or-value" *ngIf="!isEditing">{{ f['orNo'].value }}</span>
+            <input *ngIf="isEditing" formControlName="orNo" class="or-input" />
+          </div>
+          <div class="or-row">
+            <span class="or-label">Date Paid:</span>
+            <span class="or-value" *ngIf="!isEditing">{{ f['datePaid'].value }}</span>
+            <input *ngIf="isEditing" formControlName="datePaid" class="or-input" />
+          </div>
+          <div class="or-row">
+            <span class="or-label">AMOUNT</span>
+            <span class="or-value" *ngIf="!isEditing">{{ f['amount'].value }}</span>
+            <input *ngIf="isEditing" formControlName="amount" class="or-input" />
+          </div>
+          <div class="or-row">
+            <span class="or-label">Doc Stamp Tax</span>
+            <span class="or-value" *ngIf="!isEditing">{{ f['docStampTax'].value }}</span>
+            <input *ngIf="isEditing" formControlName="docStampTax" class="or-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature (right) -->
+      <div class="signature-section">
+        <p class="signatory-name">ATTY. JUDY ANN N. BILANGEL</p>
+        <div class="signature-line"></div>
+        <p class="signatory-title">OIC-Regional Director, RV</p>
+        <p class="signatory-ref">REN</p>
+      </div>
+
+    </div>
+
+    <!-- NOTES -->
+    <div class="notes-section">
+      <div class="notes-label">Notes:</div>
+      <ol class="notes-list">
+        <li>The Service Center is subject to ocular inspection at any reasonable time by the authorized NTC representative(s). Any violations found at the time of inspection will cause this Commission to charge the service center for administrative case.</li>
+        <li>This permit is not valid without payment of the prescribed fees and official dry seal of this Commission.</li>
+        <li>An MPSC shall not have in its possession or inventory any equipment and/or software program used for altering the IMEI code or number of any mobile phone units.</li>
+        <li>An MPSC shall not keep an inventory of mobile phone units, parts or accessories thereof, acquired from illegal source.</li>
+        <li>This MPSC shall be carried only at all times by qualified electronic technician who has completed a formal training course in the repair, servicing and maintenance of mobile phone.</li>
+      </ol>
+    </div>
+
+    <!-- ENCODED BY -->
+    <div class="encoded-by">
+      <span class="encoded-label">Encoded By:</span>
+      <span class="encoded-value" *ngIf="!isEditing">{{ f['encodedBy'].value }}</span>
+      <input *ngIf="isEditing" formControlName="encodedBy" class="encoded-input" />
+    </div>
+
+    <!-- FOOTER -->
+    <div class="permit-footer">
+      <p class="footer-agency">National Telecommunications Commission</p>
+      <p class="footer-address">Central Office: NTC Building, BIR Road, East Triangle, Diliman, Quezon City</p>
+      <p class="footer-contact">Email: <em>ntc&#64;ntc.gov.ph</em> &nbsp; Website: <em>https://www.ntc.gov.ph</em></p>
+    </div>
+
+  </div>
+</div>

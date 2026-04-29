@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/styles.scss"],
+  "sourcesContent": ["* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n}\r\n\r\nhtml, body {\r\n  font-family: 'Times New Roman', Times, serif;\r\n  background: #e0e0e0;\r\n  min-height: 100vh;\r\n}\r\n\r\n@media print {\r\n  html, body {\r\n    background: white;\r\n  }\r\n\r\n  .no-print {\r\n    display: none !important;\r\n  }\r\n\r\n  @page {\r\n    size: A4;\r\n    margin: 0;\r\n  }\r\n}\r\n"],
+  "mappings": ";AAAA;AACE,cAAA;AACA,UAAA;AACA,WAAA;;AAGF;AAAA;AACE;IAAA,iBAAA;IAAA,KAAA;IAAA;AACA,cAAA;AACA,cAAA;;AAGF,OAAA;AACE;EAAA;AACE,gBAAA;;AAGF,GAAA;AACE,aAAA;;AAGF;AACE,UAAA;AACA,YAAA;;;",
+  "names": []
+}

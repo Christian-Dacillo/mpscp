@@ -1,0 +1,467 @@
+$font: 'Times New Roman', Times, serif;
+$black: #000;
+$border: 1px solid #000;
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+  background: #d0d0d0;
+}
+
+// ── Action Buttons ──────────────────────────────────────────
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 210mm;
+  max-width: 100%;
+}
+
+.btn {
+  font-family: $font;
+  font-size: 13px;
+  padding: 6px 16px;
+  border: 1px solid #555;
+  cursor: pointer;
+  border-radius: 3px;
+  background: #fff;
+
+  &:disabled { opacity: 0.4; cursor: default; }
+  &:hover:not(:disabled) { background: #f0f0f0; }
+
+  &.btn-save  { background: #1a5276; color: #fff; border-color: #1a5276; }
+  &.btn-print { background: #145a32; color: #fff; border-color: #145a32; }
+  &.btn-pdf   { background: #7b241c; color: #fff; border-color: #7b241c; }
+  &.btn-reset { background: #6e2f1a; color: #fff; border-color: #6e2f1a; }
+}
+
+// ── A4 Paper ────────────────────────────────────────────────
+.permit-paper {
+  width: 210mm;
+  min-height: auto;
+  background: #fff;
+  padding: 14mm 16mm 12mm 16mm;
+  font-family: $font;
+  font-size: 11pt;
+  color: $black;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+// ── Header ──────────────────────────────────────────────────
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.header-logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &.left-logo {
+    margin-top: 14px;
+    width: 80px;
+    height: 76px;
+  }
+
+  &.right-logo {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+.logo-placeholder {
+  width: 72px;
+  height: 72px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9pt;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+
+  &.bp {
+    border-radius: 4px;
+    font-size: 7pt;
+  }
+}
+
+.header-text {
+  flex: 1;
+  text-align: left;
+  line-height: 1.35;
+  margin-bottom: 20px;
+
+  .republic  { font-size: 9.5pt;}
+  .agency    { font-size: 11pt; font-weight: bold;}
+  .office    { font-size: 10.5pt; font-weight: bold;}
+  .address   { font-size: 9pt;}
+  .contact   { font-size: 8.5pt;}
+  .email-web { font-size: 8.5pt;}
+}
+
+.header-divider {
+  display: none;
+}
+
+// ── Main Title ───────────────────────────────────────────────
+.main-title {
+  text-align: center;
+  margin: 30px 0 14px;
+
+  h1 {
+    font-size: 14pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+}
+
+// ── Permit Info Row ──────────────────────────────────────────
+.permit-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.permit-info-left,
+.permit-info-right {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.label {
+  font-size: 11pt;
+  white-space: nowrap;
+}
+
+.value-underline {
+  font-size: 11pt;
+  border-bottom: $border;
+  min-width: 140px;
+  display: inline-block;
+  padding: 0 4px;
+
+  &.bold { font-weight: bold; }
+}
+
+.inline-input {
+  font-family: $font;
+  font-size: 11pt;
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  width: 160px;
+  padding: 0 4px;
+  background: #fffde7;
+}
+
+// ── Business Details ─────────────────────────────────────────
+.section-gap    { height: 10px; margin-top: 20px; }
+.section-gap-lg { height: 24px; }
+
+.business-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  &.two-col {
+    gap: 20px;
+  }
+}
+
+.col-left, .col-right {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1;
+}
+
+.field-label {
+  font-size: 11pt;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.field-value {
+  font-size: 11pt;
+  flex: 1;
+
+  &.underline {
+    border-bottom: $border;
+    display: inline-block;
+    min-width: 200px;
+    padding: 0 4px;
+  }
+}
+
+.field-input {
+  font-family: $font;
+  font-size: 11pt;
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  flex: 1;
+  width: 100%;
+  padding: 0 4px;
+  background: #fffde7;
+
+  &.short { width: 160px; flex: none; }
+}
+
+// ── Certification ────────────────────────────────────────────
+.certification {
+  p {
+    font-size: 11.5pt;
+    text-align: justify;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-indent: 0;
+  }
+}
+
+// ── Validity ─────────────────────────────────────────────────
+.validity-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11pt;
+}
+
+.validity-value {
+  border-bottom: $border;
+  min-width: 120px;
+  display: inline-block;
+  padding: 0 4px;
+  text-align: center;
+
+  &.bold { font-weight: bold; }
+}
+
+.validity-input {
+  font-family: $font;
+  font-size: 11pt;
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  width: 130px;
+  padding: 0 4px;
+  background: #fffde7;
+  text-align: center;
+}
+
+.to-label {
+  font-size: 11pt;
+}
+
+// ── Bottom Section ───────────────────────────────────────────
+.bottom-section {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+// OR Section
+.or-section {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.or-header {
+  font-size: 13pt;
+  font-weight: bold;
+  padding-top: 2px;
+  letter-spacing: 2px;
+}
+
+.or-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.or-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 9.5pt;
+}
+
+.or-label {
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.or-value {
+  min-width: 80px;
+  display: inline-block;
+  padding: 0 2px;
+  font-weight: bold;
+}
+
+.or-input {
+  font-family: $font;
+  font-size: 9.5pt;
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  width: 90px;
+  padding: 0 2px;
+  background: #fffde7;
+}
+
+// Signature Section
+.signature-section {
+  text-align: center;
+  min-width: 200px;
+}
+
+.signature-line {
+  border-bottom: $border;
+  width: 220px;
+  margin: 0 auto 4px;
+  height: 5px;
+}
+
+.signatory-name {
+  font-size: 11pt;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.signatory-title {
+  font-size: 10pt;
+  text-align: center;
+}
+
+.signatory-ref {
+  font-size: 9pt;
+  text-align: left;
+  margin-top: 4px;
+ 
+}
+
+// ── Notes ────────────────────────────────────────────────────
+.notes-section {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 9pt;
+  line-height: 1.4;
+}
+
+.notes-label {
+  white-space: nowrap;
+  font-size: 8pt;
+  padding-top: 1px;
+}
+
+.notes-list {
+  padding-left: 14px;
+  margin: 0;
+
+  li {
+    margin-bottom: 3px;
+  }
+}
+
+// ── Encoded By ───────────────────────────────────────────────
+.encoded-by {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 30px;
+  font-size: 9pt;
+}
+
+.encoded-label { white-space: nowrap; }
+
+.encoded-value {
+  min-width: 60px;
+  display: inline-block;
+  padding: 0 4px;
+}
+
+.encoded-input {
+  font-family: $font;
+  font-size: 9pt;
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  width: 80px;
+  padding: 0 4px;
+  background: #fffde7;
+}
+
+// ── Footer ───────────────────────────────────────────────────
+.permit-footer {
+  border-top: $border;
+  margin-top: 50px;
+  padding-top: 6px;
+  text-align: center;
+
+  .footer-agency  { font-size: 9.5pt; font-weight: bold; }
+  .footer-address { font-size: 8.5pt; }
+  .footer-contact { font-size: 8.5pt; }
+}
+
+// ── Print Styles ─────────────────────────────────────────────
+@media print {
+  .page-wrapper {
+    padding: 0;
+    background: white;
+    display: block;
+  }
+
+  .permit-paper {
+    width: 210mm;
+    min-height: unset;
+    height: auto;
+    box-shadow: none;
+    padding: 14mm 16mm 12mm 16mm;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  input {
+    background: transparent !important;
+    border-bottom: 1px solid #000 !important;
+  }
+}
