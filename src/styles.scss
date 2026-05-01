@@ -26,3 +26,28 @@ html, body {
     margin: 0;
   }
 }
+
+/* Print Data Only — shows only filled values in their exact positions */
+@media print {
+  body.print-data-only .page-wrapper {
+    padding: 0;
+    background: white;
+  }
+
+  /* Hide the entire paper */
+  body.print-data-only .permit-paper {
+    visibility: hidden;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* Reveal only the data value spans — same place, same font, same size */
+  body.print-data-only .permit-paper .value-underline,
+  body.print-data-only .permit-paper .validity-value,
+  body.print-data-only .permit-paper .field-value,
+  body.print-data-only .permit-paper .or-value,
+  body.print-data-only .permit-paper .encoded-value {
+    visibility: visible !important;
+    border-bottom: none !important;
+  }
+}

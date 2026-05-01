@@ -8,5 +8,12 @@ export const routes: Routes = [
         m => m.MobilePermitPageComponent
       )
   },
+  {
+    path: 'edit',
+    loadComponent: () =>
+      import('./pages/permit-edit-page/permit-edit-page.component').then(
+        m => m.PermitEditPageComponent
+      )
+  },
   { path: '**', redirectTo: '' }
 ];

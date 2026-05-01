@@ -1,0 +1,130 @@
+<div class="edit-wrapper">
+
+  <!-- Header -->
+  <div class="edit-header">
+    <div class="header-logo">
+      <img src="assets/ntc-seal.png.png" alt="NTC" onerror="this.style.display='none'">
+    </div>
+    <div class="header-text">
+      <p class="h-agency">National Telecommunications Commission</p>
+      <p class="h-office">Regional Office No. 5</p>
+    </div>
+  </div>
+
+  <!-- Title Bar -->
+  <div class="title-bar">
+    MOBILE PHONE SERVICE CENTER PERMIT
+  </div>
+
+  <!-- Tab -->
+  <div class="tab-row">
+    <div class="tab active">General</div>
+    <div class="tab-actions">
+      <button class="tab-btn btn-print" (click)="print()">Print</button>
+      <button class="tab-btn btn-data" (click)="printData()">Print Data</button>
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div class="form-panel" [formGroup]="form">
+
+    <div class="form-grid">
+
+      <!-- Permit No -->
+      <div class="form-row">
+        <label>Permit No</label>
+        <input formControlName="permitNo" type="text" />
+      </div>
+
+      <!-- Name of Service Center -->
+      <div class="form-row">
+        <label>Name of Service Center</label>
+        <input formControlName="serviceCenterName" type="text" />
+      </div>
+
+      <!-- Business Address -->
+      <div class="form-row">
+        <label>Business Address</label>
+        <input formControlName="businessAddress" type="text" />
+      </div>
+
+      <!-- Telephone + Fax -->
+      <div class="form-row two-col">
+        <div class="sub-row">
+          <label>Telephone</label>
+          <input formControlName="telephone" type="text" />
+        </div>
+        <div class="sub-row">
+          <label>Fax No</label>
+          <input formControlName="faxNo" type="text" />
+        </div>
+      </div>
+
+      <!-- SEC/DTI -->
+      <div class="form-row">
+        <label>SEC/DTI Registration No.</label>
+        <input formControlName="secDtiRegNo" type="text" />
+      </div>
+
+      <!-- Date Issued + Valid Until -->
+      <div class="form-row two-col">
+        <div class="sub-row">
+          <label>Date Issued</label>
+          <input formControlName="dateIssued" type="text" />
+        </div>
+        <div class="sub-row">
+          <label>Valid Until</label>
+          <input formControlName="validTo" type="text" />
+        </div>
+      </div>
+
+      <!-- Valid From -->
+      <div class="form-row">
+        <label>Valid From</label>
+        <input formControlName="validFrom" type="text" />
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- OR No -->
+      <div class="form-row">
+        <label>O.R. No</label>
+        <input formControlName="orNo" type="text" />
+      </div>
+
+      <!-- Date Paid + Amount -->
+      <div class="form-row two-col">
+        <div class="sub-row">
+          <label>Date Paid</label>
+          <input formControlName="datePaid" type="text" />
+        </div>
+        <div class="sub-row">
+          <label>Amount</label>
+          <input formControlName="amount" type="text" />
+        </div>
+      </div>
+
+      <!-- Doc Stamp Tax -->
+      <div class="form-row">
+        <label>Doc Stamp Tax</label>
+        <input formControlName="docStampTax" type="text" />
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Encoded By -->
+      <div class="form-row">
+        <label>Encoded By</label>
+        <input formControlName="encodedBy" type="text" />
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      <button class="btn-submit" (click)="submit()">Submit</button>
+    </div>
+
+  </div>
+</div>

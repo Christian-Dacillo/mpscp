@@ -1,0 +1,220 @@
+$navy: #1a2e4a;
+$navy-dark: #152338;
+$font: 'Times New Roman', Times, serif;
+
+* { box-sizing: border-box; }
+
+.edit-wrapper {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 16px 40px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+// ── Header ──────────────────────────────────────────────────
+.edit-header {
+  width: 500px;
+  background: #1a3a6b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 3px 3px 0 0;
+}
+
+.header-logo img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.header-text {
+  .h-agency { font-size: 13px; font-weight: bold; }
+  .h-office  { font-size: 11px; }
+}
+
+// ── Title Bar ────────────────────────────────────────────────
+.title-bar {
+  width: 500px;
+  background: #1a3a6b;
+  color: #fff;
+  text-align: center;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  border-top: 1px solid #2a4a6a;
+}
+
+// ── Tab ──────────────────────────────────────────────────────
+.tab-row {
+  width: 500px;
+  background: #c8d4e8;
+  border-bottom: 2px solid #bbb;
+  padding: 0 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.tab-actions {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.tab-btn {
+  font-size: 12px;
+  padding: 4px 14px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+
+  &.btn-print { background: #145a32; }
+  &.btn-data  { background: #6c3483;; }
+
+  &:hover { opacity: 0.88; }
+}
+
+.tab {
+  display: inline-block;
+  padding: 5px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #bbb;
+  border-bottom: none;
+  background: #fff;
+  margin-top: 4px;
+  border-radius: 3px 3px 0 0;
+
+  &.active {
+    background: #fff;
+    font-weight: bold;
+    border-color: #999;
+  }
+}
+
+// ── Form Panel ───────────────────────────────────────────────
+.form-panel {
+  width: 500px;
+  background: #dee5f1;
+  border: 1px solid #bbb;
+  border-top: none;
+  padding: 16px 20px 14px;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  label {
+    width: 160px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 11px;
+    color: #1a3a6b;
+    font-weight: bold;
+    
+  }
+
+  input, select {
+    flex: 1;
+    height: 22px;
+    border: 1px solid #aaa;
+    padding: 0 5px;
+    font-size: 11px;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    outline: none;
+
+    &:focus { border-color: #4a7ab5; }
+  }
+
+  &.two-col {
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+.sub-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+
+  label {
+    width: auto;
+    min-width: 70px;
+    text-align: right;
+    font-size: 11px;
+    color: #1a3a6b;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  input, select {
+    flex: 1;
+    height: 22px;
+    border: 1px solid #aaa;
+    padding: 0 5px;
+    font-size: 11px;
+    font-family: Arial, sans-serif;
+    outline: none;
+
+    &:focus { border-color: #4a7ab5; }
+  }
+}
+
+.section-divider {
+  height: 1px;
+  background: #a6b6ca;
+  margin: 4px 0;
+}
+
+// ── Action Buttons ───────────────────────────────────────────
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 14px -20px -14px;
+  padding: 10px 20px;
+  background: #c8d4e8;
+  border-top: 1px solid #b0bcc8;
+}
+
+.btn-cancel {
+  color: #fff;
+  padding: 5px 20px;
+  background: #c0392b;
+  border: 1px solid #c0392b;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover { background: #a93226; }
+}
+
+.btn-submit {
+  padding: 5px 20px;
+  background: $navy;
+  color: #fff;
+  border: 1px solid $navy-dark;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover { background: $navy-dark; }
+}

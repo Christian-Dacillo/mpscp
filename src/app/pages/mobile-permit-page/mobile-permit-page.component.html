@@ -2,11 +2,7 @@
 
   <!-- Action Buttons -->
   <div class="action-buttons no-print">
-    <button class="btn btn-edit" (click)="edit()" [disabled]="isEditing">Edit</button>
-    <button class="btn btn-save" (click)="save()" [disabled]="!isEditing">Save</button>
-    <button class="btn btn-print" (click)="print()">Print</button>
-    <button class="btn btn-pdf" (click)="exportPDF()">Export PDF</button>
-    <button class="btn btn-reset" (click)="reset()">Reset</button>
+    <button class="btn btn-edit" (click)="edit()">Back</button>
   </div>
 
   <!-- A4 Paper -->
@@ -49,13 +45,11 @@
     <div class="permit-info-row">
       <div class="permit-info-left">
         <span class="label">Permit No:</span>
-        <span class="value-underline" *ngIf="!isEditing">{{ f['permitNo'].value }}</span>
-        <input *ngIf="isEditing" formControlName="permitNo" class="inline-input" />
+        <span class="value-underline">{{ f['permitNo'].value }}</span>
       </div>
       <div class="permit-info-right">
         <span class="label">Date Issued:</span>
-        <span class="value-underline bold" *ngIf="!isEditing">{{ f['dateIssued'].value }}</span>
-        <input *ngIf="isEditing" formControlName="dateIssued" class="inline-input" />
+        <span class="value-underline bold">{{ f['dateIssued'].value }}</span>
       </div>
     </div>
 
@@ -66,33 +60,28 @@
 
       <div class="field-row">
         <span class="field-label">Name of Service Center:</span>
-        <span class="field-value underline" *ngIf="!isEditing">{{ f['serviceCenterName'].value }}</span>
-        <input *ngIf="isEditing" formControlName="serviceCenterName" class="field-input" />
+        <span class="field-value underline">{{ f['serviceCenterName'].value }}</span>
       </div>
 
       <div class="field-row">
         <span class="field-label">Business Address:</span>
-        <span class="field-value underline" *ngIf="!isEditing">{{ f['businessAddress'].value }}</span>
-        <input *ngIf="isEditing" formControlName="businessAddress" class="field-input" />
+        <span class="field-value underline">{{ f['businessAddress'].value }}</span>
       </div>
 
       <div class="field-row two-col">
         <div class="col-left">
           <span class="field-label">Telephone:</span>
-          <span class="field-value underline" *ngIf="!isEditing">{{ f['telephone'].value }}</span>
-          <input *ngIf="isEditing" formControlName="telephone" class="field-input short" />
+          <span class="field-value underline">{{ f['telephone'].value }}</span>
         </div>
         <div class="col-right">
           <span class="field-label">Fax No:</span>
-          <span class="field-value underline" *ngIf="!isEditing">{{ f['faxNo'].value }}</span>
-          <input *ngIf="isEditing" formControlName="faxNo" class="field-input short" />
+          <span class="field-value underline">{{ f['faxNo'].value }}</span>
         </div>
       </div>
 
       <div class="field-row">
         <span class="field-label">SEC/DTI Registration No.</span>
-        <span class="field-value underline" *ngIf="!isEditing">{{ f['secDtiRegNo'].value }}</span>
-        <input *ngIf="isEditing" formControlName="secDtiRegNo" class="field-input short" />
+        <span class="field-value underline">{{ f['secDtiRegNo'].value }}</span>
       </div>
 
     </div>
@@ -119,11 +108,9 @@
     <!-- VALIDITY -->
     <div class="validity-row">
       <span class="label">This permit is valid from:</span>
-      <span class="validity-value bold" *ngIf="!isEditing">{{ f['validFrom'].value }}</span>
-      <input *ngIf="isEditing" formControlName="validFrom" class="inline-input validity-input" />
+      <span class="validity-value bold">{{ f['validFrom'].value }}</span>
       <span class="to-label">to</span>
-      <span class="validity-value bold" *ngIf="!isEditing">{{ f['validTo'].value }}</span>
-      <input *ngIf="isEditing" formControlName="validTo" class="inline-input validity-input" />
+      <span class="validity-value bold">{{ f['validTo'].value }}</span>
     </div>
 
     <div class="section-gap-lg"></div>
@@ -137,23 +124,19 @@
         <div class="or-fields">
           <div class="or-row">
             <span class="or-label">No:</span>
-            <span class="or-value" *ngIf="!isEditing">{{ f['orNo'].value }}</span>
-            <input *ngIf="isEditing" formControlName="orNo" class="or-input" />
+            <span class="or-value">{{ f['orNo'].value }}</span>
           </div>
           <div class="or-row">
             <span class="or-label">Date Paid:</span>
-            <span class="or-value" *ngIf="!isEditing">{{ f['datePaid'].value }}</span>
-            <input *ngIf="isEditing" formControlName="datePaid" class="or-input" />
+            <span class="or-value">{{ f['datePaid'].value }}</span>
           </div>
           <div class="or-row">
             <span class="or-label">AMOUNT</span>
-            <span class="or-value" *ngIf="!isEditing">{{ f['amount'].value }}</span>
-            <input *ngIf="isEditing" formControlName="amount" class="or-input" />
+            <span class="or-value">{{ f['amount'].value }}</span>
           </div>
           <div class="or-row">
             <span class="or-label">Doc Stamp Tax</span>
-            <span class="or-value" *ngIf="!isEditing">{{ f['docStampTax'].value }}</span>
-            <input *ngIf="isEditing" formControlName="docStampTax" class="or-input" />
+            <span class="or-value">{{ f['docStampTax'].value }}</span>
           </div>
         </div>
       </div>
@@ -183,8 +166,7 @@
     <!-- ENCODED BY -->
     <div class="encoded-by">
       <span class="encoded-label">Encoded By:</span>
-      <span class="encoded-value" *ngIf="!isEditing">{{ f['encodedBy'].value }}</span>
-      <input *ngIf="isEditing" formControlName="encodedBy" class="encoded-input" />
+      <span class="encoded-value">{{ f['encodedBy'].value }}</span>
     </div>
 
     <!-- FOOTER -->

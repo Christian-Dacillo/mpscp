@@ -38,6 +38,7 @@ $border: 1px solid #000;
   &.btn-print { background: #145a32; color: #fff; border-color: #145a32; }
   &.btn-pdf   { background: #7b241c; color: #fff; border-color: #7b241c; }
   &.btn-reset { background: #6e2f1a; color: #fff; border-color: #6e2f1a; }
+  &.btn-data  { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
 }
 
 // ── A4 Paper ────────────────────────────────────────────────
@@ -465,3 +466,5 @@ $border: 1px solid #000;
     border-bottom: 1px solid #000 !important;
   }
 }
+
+
